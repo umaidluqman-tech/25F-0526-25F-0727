@@ -1,7 +1,4 @@
-; ============================================================
-; assets.inc - Read-only data: palette, sprites, font, level tables, text strings
-; Part of the Super Mario DOS game; included from mario.asm
-; ============================================================
+
 
 ; Platforms stay solid after question blocks become empty. Each pair is X,Y.
 solid_platform_table: dw      104,96, 176,96, 208,96, 400,96, 192,48, 368,96
