@@ -64,6 +64,14 @@ TryHitQuestionBlock:
 
         ; Coin question block: +200 score and one coin.
         call    AwardCoin
+        ; Show the same +200 awarded by AwardCoin above this block.
+        mov     ax, [check_block_x]
+        add     ax, 1
+        mov     [score_popup_x], ax
+        mov     ax, [check_block_y]
+        sub     ax, 10
+        mov     [score_popup_y], ax
+        mov     byte [score_popup_frames], 30
         mov     ax, [check_block_x]
         add     ax, 4
         mov     [coin_pop_x], ax
@@ -236,6 +244,14 @@ TryCollectCoin:
         not     ax
         and     [coin_flags], ax
         call    AwardCoin
+        ; A collected map coin awards 200 points; anchor the popup to that coin.
+        mov     ax, [check_coin_x]
+        sub     ax, 8
+        mov     [score_popup_x], ax
+        mov     ax, [check_coin_y]
+        sub     ax, 8
+        mov     [score_popup_y], ax
+        mov     byte [score_popup_frames], 30
 .done:
         ret
 
@@ -278,6 +294,15 @@ UpdateCoinPop:
         je      .done
         dec     byte [coin_pop_frames]
         sub     word [coin_pop_y], 2
+.done:
+        ret
+
+; Keep the +200 text briefly visible, rising from the coin or question block.
+UpdateScorePopup:
+        cmp     byte [score_popup_frames], 0
+        je      .done
+        dec     byte [score_popup_frames]
+        dec     word [score_popup_y]
 .done:
         ret
 
