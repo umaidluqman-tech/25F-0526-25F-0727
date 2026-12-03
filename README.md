@@ -1,3 +1,6 @@
+<p align="center">
+  <img src="assets/readme-banner.png" alt="Pixel-art game banner" width="100%">
+</p><img width="3136" height="1344" alt="readme-banner" src="https://github.com/user-attachments/assets/cf4dbf02-85de-4601-96a2-10bd5ccf05f2" />
  
 COAL Project · Super Mario Engine
 
