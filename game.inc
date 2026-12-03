@@ -55,6 +55,7 @@ StartGame:
         mov     word [coin_count], 0
         mov     word [total_coins], 0
         mov     word [coin_flags], 03FFh    ; ten free coins start in the level
+        mov     byte [score_popup_frames], 0
         mov     byte [mushroom_active], 0
         mov     byte [input_flags], 0
         mov     byte [jump_armed], 1
@@ -135,6 +136,7 @@ main_loop:
 .stomp_chain_active:
         call    TryCollectCoins
         call    UpdateCoinPop
+        call    UpdateScorePopup
         call    UpdateMushroom
         call    TryCollectMushroom
         call    UpdateEnemyMovement
@@ -208,6 +210,7 @@ ResetLevel:
         mov     word [coin_flags], 03FFh
         mov     byte [mushroom_active], 0
         mov     byte [coin_pop_frames], 0
+        mov     byte [score_popup_frames], 0
         mov     byte [reward_flags], 3Fh
         mov     byte [brick_flags], 0FFh
         mov     word [invuln_frames], 0
