@@ -219,6 +219,7 @@ DrawBackground:
         call    DrawGoomba
         call    DrawGoal
         call    DrawKoopa
+        call    DrawScorePopup
         ret
 
 ; Input AX=pit left, BX=pit right in world pixels. Draw only visible ground gap.
