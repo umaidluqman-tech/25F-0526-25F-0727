@@ -1,3 +1,17 @@
+ 
+COAL Project · Super Mario Engine
+
+  A beginner-friendly 16-bit x86 Assembly platform game built with NASM for DOS and DOSBox.
+
+
+CPU: x86 real mode
+Assembler: NASM
+Display: VGA Mode 13h
+Target: DOS and DOSBox
+Output: MARIO.COM
+
+Movement, jumping, scrolling, enemies, items, score and a frame-buffered display—implemented as a modular NASM learning project.
+
 ✨ What's inside
 •	A side-scrolling platform game targeting VGA Mode 13h (320 × 200 pixels).
 •	A modular NASM source layout assembled into one DOS .COM program.
