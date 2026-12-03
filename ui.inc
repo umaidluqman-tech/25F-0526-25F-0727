@@ -779,3 +779,58 @@ DrawDigit:
         pop     bx
         pop     ax
         ret
+
+; Draw +200 beside the coin reward for a short time.
+; Position is stored in world coordinates and converted through camera_x.
+DrawScorePopup:
+        cmp     byte [score_popup_frames], 0
+        jne     .popup_active
+        ret                             ; no popup to draw
+.popup_active:
+        mov     ax, [score_popup_x]
+        cmp     ax, [camera_x]
+        jb      .done
+        sub     ax, [camera_x]
+        cmp     ax, SCREEN_W-32
+        ja      .done                    ; DrawDigit is not clipped at screen edges
+        mov     [digit_x], ax
+        mov     ax, [score_popup_y]
+        cmp     ax, 16
+        jb      .done
+        cmp     ax, SCREEN_H-10
+        ja      .done
+        mov     [digit_y], ax
+        ; Draw a plus sign from two small bright HUD-colour rectangles.
+        mov     ax, [digit_x]
+        add     ax, 2
+        push    ax
+        mov     ax, [digit_y]
+        add     ax, 4
+        push    ax
+        push    4
+        push    2
+        push    COL_HUD_TEXT
+        call    FillRect
+        mov     ax, [digit_x]
+        add     ax, 3
+        push    ax
+        mov     ax, [digit_y]
+        add     ax, 1
+        push    ax
+        push    2
+        push    8
+        push    COL_HUD_TEXT
+        call    FillRect
+        ; Reuse the existing 3x5 bitmap digit renderer for the score value.
+        mov     ax, [digit_x]
+        add     ax, 10
+        mov     [digit_x], ax
+        mov     byte [digit_value], 2
+        call    DrawDigit
+        add     word [digit_x], 8
+        mov     byte [digit_value], 0
+        call    DrawDigit
+        add     word [digit_x], 8
+        call    DrawDigit
+.done:
+        ret
