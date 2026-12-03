@@ -85,6 +85,9 @@ coin_loop_count: db      0
 coin_pop_frames: db      0
 coin_pop_x: dw      0
 coin_pop_y: dw      0
+score_popup_frames: db      0
+score_popup_x: dw      0                    ; world X where the awarded coin points appear
+score_popup_y: dw      0                    ; world Y; rises while the popup is visible
 brick_loop_mask: db      1
 brick_draw_mask: db      1
 brick_loop_count: db      0
